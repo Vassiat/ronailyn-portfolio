@@ -2,12 +2,12 @@
     position: fixed;
     top: 0;
     left: -100%;
-    width: 1.5em;
-    height: 1.5em;
+    width: 1.67em;
+    height: 1.67em;
     pointer-events: none;
     user-select: none;
     will-change: transform;
-    z-index: 1;
+    z-index: 5;
 }
 
 .show {
