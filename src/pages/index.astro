@@ -202,11 +202,11 @@ import { Font } from "astro:assets"
 				
 				display: block; 
 				
-				filter: url('#gooey-transparente');
 				/* background: linear-gradient(to bottom, transparent 0%, black 80%); */
 				background-color: #dbb098;
 				mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 95%);
 				overflow: hidden;
+				container-type: inline-size;
 				/* background: 
 				linear-gradient(to bottom, transparent 20%, rgba(0, 0, 0, 0.555) 120%),
 				radial-gradient(100% 70% at top, transparent 10%, #000000b2 180%); */
@@ -244,16 +244,7 @@ import { Font } from "astro:assets"
 		<script src="@scripts/hero-scroll.ts" />
 	</head>
 	<body>
-		<svg style="visibility: hidden; position: absolute;" width="0" height="0">
-			<defs>
-				<filter id="gooey-transparente">
-				<feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="blur" />
-				<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
-				<feComposite in="SourceGraphic" in2="goo" operator="atop" />
-				</filter>
-			</defs>
-		</svg>
-		<section class="hero-section" style="min-height: 1700px;  position: relative;">
+		<section class="hero-section" style="min-height: 1500px;  position: relative; margin-bottom:-1000px;">
 			<h1 class="title-hero">
 				<a href="https://www.instagram.com/" target="_blank">
 					<InstagramCustom class="instagram-logo" style="width: 3rem;" />
