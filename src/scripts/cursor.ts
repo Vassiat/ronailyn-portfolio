@@ -1,6 +1,6 @@
 import styles from './cursor.module.css'
 import { isMobileTouchDevice } from './utils';
-import jingleBell from '../../public/jingle-bell.svg'
+import jingleBell from '../assets/jingle-bell.svg'
 
 if (!isMobileTouchDevice()) {
     const body = document.body;
