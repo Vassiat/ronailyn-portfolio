@@ -45,7 +45,6 @@ function initBG() {
   if (!section) return;
   if (!heroSection || !section) return;
 
-  heroSection.style.willChange = "transform";
 
   const dpr = window.devicePixelRatio || 1;
   const W = window.outerWidth + 55;
@@ -88,7 +87,7 @@ function initBG() {
   }
   
   function renderFrame(elapsed: number, currentScrollY: number) {
-    heroSection!.style.transform = `translate3d(0, ${(currentScrollY * SECTION_SPEED).toFixed(2)}px, 0)`;
+    heroSection!.style.top = `${(currentScrollY * SECTION_SPEED).toFixed(2)}px`;
 
     ctx!.setTransform(1, 0, 0, 1, 0, 0);
     ctx!.clearRect(0, 0, canvas.width, canvas.height);
