@@ -5,7 +5,7 @@ const MAX_DELAY = 2.4;
 const FADE_DURATION = 0.6;
 const MIN_PARALLAX  = 0.20;
 const MAX_PARALLAX = 2.05;
-const SECTION_SPEED = 0.45;
+const SECTION_SPEED = 0.25;
 const ALPHA_STEPS = 24;
 const DOT_COLOR = "255, 255, 255";
 
