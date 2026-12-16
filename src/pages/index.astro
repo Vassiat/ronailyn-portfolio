@@ -332,6 +332,8 @@ import { Font } from "astro:assets"
 		<script src="@scripts/cursor.ts" />
 		<script src="@scripts/typewriter.ts" />
 		<script src="@scripts/hero-scroll.ts" />
+		<script src="@scripts/img-importer.ts" />
+		<script src="@scripts/hero-carousel.ts" />
 	</head>
 	<body>
 		<section class="hero-section" style="min-height: 1700px;  position: relative; margin-bottom:-1200px;">
@@ -343,11 +345,11 @@ import { Font } from "astro:assets"
     				</div>
 				</a>
 			</h1>
-			<div style="display: flex; justify-content: center; padding: 0 1rem;">
+			<div style="display: flex; justify-content: space-around; padding: 0 1rem;">
 			    <div style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.3rem; padding: 0.3rem 0.4rem;">			
         			<div style="display: flex; align-items: center; gap: 0.3rem;">
         				<span style="font-size: 1.5rem;">Venezuelan</span>
-        				<stroke class="hero" style="font-size: 6rem; font-weight: 700; color: #4d4d4d;" data-typewriter-words="Artist,Illustrator,Designer" data-typewriter-type="bubble"></stroke>
+        				<stroke class="hero" style="font-size: 5.5rem; font-weight: 700; color: #4d4d4d;" data-typewriter-words="Artist,Illustrator,Designer" data-typewriter-type="bubble"></stroke>
         			</div>
                     <div style="display: flex; justify-content: center; align-items: center; gap: 0.2rem; flex-direction: column; color: #444444;">
                         <button class="btn-contact" style="font-size:1.7rem; padding: 0.2rem 1rem; display: block; color: #ffffff; outline: 3px solid black;">
@@ -356,12 +358,18 @@ import { Font } from "astro:assets"
                         Or directly to email: &lt; nekita@gmail.com &gt;
                     </div>
 				</div>
-    			<div class="character-container" style="position: relative;">
-    			    <img src="/in.png" alt="character_invisible" style="width: 30vw; visibility: hidden; pointer-events: none;" />
-    			    <img id="c-in" src="/in.png" alt="character_in_paw" style="width: 30vw; position: absolute; left: 0; top: 0; pointer-events: none;" />
-    			    <img id="paw" src="/paw.png" alt="paw" style="width: 30vw; position: absolute; left: 0; top: 0;" />
-    			    <img id="c-out" src="/out.png" alt="character_out_paw" style="width: 30vw; position: absolute; left: 0; top: 0; pointer-events: none;" />
-    			</div>
+                <div style="position: relative; width: fit-content;">
+                    <div id="img-container" style="position: absolute; inset: 0; z-index: 1; overflow: hidden;">
+                        <div src-with-effect="/content/realism.jpg" style="position: absolute; width: 23vw; left: 50%; top: 50%; translate: -50% -42%;"></div>
+                        <div src-with-effect="/content/anime2.png" style="position: absolute; width: 25vw; left: 50%; top: 50%; translate: -50% -42%;"></div>
+                        <div src-with-effect="/content/anime.jpg" style="position: absolute; width: 27vw; left: 50%; top: 50%; translate: -50% -42%;"></div>
+                    </div>
+                
+                    <img src="/box.png" alt="bg-img-container" style="width: 35vw;">
+                
+                    <button type="button" id="prev-slide" aria-label="Anterior" style="position: absolute; right: 51%; bottom: 10px; transform: translateY(-50%); z-index: 3; font-size: 1.5rem;padding: 0.3rem 0.5rem;border-radius: 0.3rem;">‹</button>
+                    <button type="button" id="next-slide" aria-label="Siguiente" style="position: absolute; left: 51%; bottom: 10px; transform: translateY(-50%); z-index: 3; font-size: 1.5rem;padding: 0.3rem 0.5rem;border-radius: 0.3rem;">›</button>
+                </div>
 			</div>
 			<div class="circles"></div>
 		</section>
@@ -381,17 +389,24 @@ import { Font } from "astro:assets"
 				<h2 style="text-align: center; font-size: 2rem;">
 				    <Star8 style="width: 0.6rem; height: auto; rotate: -45deg; translate: 105% 0;" />
 				    <Star1 style="width: 0.7rem; height: auto;rotate: -10deg; translate: 0 -100%;"/>
-					Title
+					About Me
 	                <Star1 style="width: 1rem; height: auto; rotate: 20deg;"/>
 				</h2>
-				
-				<p style="padding: 0 0.3rem; opacity: 0.65; text-wrap: pretty;">
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Similique voluptate possimus alias inventore tempore exercitationem vel dolorum, tempora omnis pariatur nihil quasi earum quod, dignissimos totam quos error? Illum, quibusdam.
-					
-					<br />
-					<br />
-					Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium minima earum officia animi officiis tempora odit, quisquam, excepturi beatae, sunt ea culpa! Molestiae quia saepe iusto et distinctio facere quidem?
-				</p>
+				<div style="display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 2rem; width: 100%; padding-right: 2rem;">
+    				<p style="padding: 0 0.8rem; opacity: 0.65; text-wrap: pretty;">
+    					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Similique voluptate possimus alias inventore tempore exercitationem vel dolorum, tempora omnis pariatur nihil quasi earum quod, dignissimos totam quos error? Illum, quibusdam.
+    					
+    					<br />
+    					<br />
+    					Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium minima earum officia animi officiis tempora odit, quisquam, excepturi beatae, sunt ea culpa! Molestiae quia saepe iusto et distinctio facere quidem?
+    				</p>
+        			<div class="character-container" style="position: relative;">
+         			    <img src="/in.png" alt="character_invisible" style="width: 30vw; visibility: hidden; pointer-events: none;" />
+         			    <img id="c-in" src="/in.png" alt="character_in_paw" style="width: 30vw; position: absolute; left: 0; top: 0; pointer-events: none;" />
+         			    <img id="paw" src="/paw.png" alt="paw" style="width: 30vw; position: absolute; left: 0; top: 0;" />
+         			    <img id="c-out" src="/out.png" alt="character_out_paw" style="width: 30vw; position: absolute; left: 0; top: 0; pointer-events: none;" />
+         			</div>
+				</div>
 			</main>
 		</section>
 		<script is:inline>
